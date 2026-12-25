@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 476" width="880" height="476" role="img" aria-labelledby="title desc">
+  <title id="title">P2 topology</title>
+  <desc id="desc">Two routers share the IP network 10.1.1.0/24 through a switch. A VXLAN tunnel with VNI 10 runs between them and joins the two hosts into one Ethernet network, 192.168.10.0/24.</desc>
+  <style>
+    text { font: 14px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #1f2328 }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace }
+    .name { font-size: 15px; font-weight: 600 }
+    .bold { font-weight: 600 }
+    .mid { text-anchor: middle }
+    .soft { fill: #59636e }
+    .page { fill: #ffffff; stroke: #d1d9e0 }
+    .card { fill: #ffffff }
+    .edge { fill: none; stroke: #818b98; stroke-width: 1.5 }
+    .icon { fill: none; stroke: #1f2328; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+    .idle { fill: #eff2f5 }
+    .chip { fill: #eff2f5; stroke: #d1d9e0 }
+    .ip { fill: #ddf4ff }
+    .ip-text { fill: #0550ae }
+    .ip-link { fill: none; stroke: #0969da; stroke-width: 2.5; stroke-linejoin: round }
+    .eth { fill: #ffefcf }
+    .eth-text { fill: #7a4100 }
+    .eth-link { fill: none; stroke: #bf6a02; stroke-width: 2.5 }
+    .tunnel { fill: none; stroke: #bf6a02; stroke-width: 2; stroke-dasharray: 6 4 }
+    .gap { fill: none; stroke: #ffffff; stroke-width: 14 }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3 }
+      .soft { fill: #9198a1 }
+      .page { fill: #0d1117; stroke: #3d444d }
+      .card { fill: #151b23 }
+      .edge { stroke: #7d8590 }
+      .icon { stroke: #e6edf3 }
+      .idle { fill: #262c36 }
+      .chip { fill: #262c36; stroke: #3d444d }
+      .ip { fill: #10304f }
+      .ip-text { fill: #9ecbff }
+      .ip-link { stroke: #4493f8 }
+      .eth { fill: #412d0c }
+      .eth-text { fill: #f5c469 }
+      .eth-link, .tunnel { stroke: #d29922 }
+      .gap { stroke: #0d1117 }
+    }
+  </style>
+  <defs>
+    <symbol id="switch" viewBox="0 0 28 28"><g class="icon"><rect x="2" y="4" width="24" height="20" rx="3"/><path d="M7 11h14M18 8l3 3-3 3M21 17H7M10 14l-3 3 3 3"/></g></symbol>
+    <symbol id="router" viewBox="0 0 28 28"><g class="icon"><circle cx="14" cy="14" r="12"/><path d="M14 7v14M7 14h14M11.5 9.5 14 7l2.5 2.5M11.5 18.5 14 21l2.5-2.5M9.5 11.5 7 14l2.5 2.5M18.5 11.5 21 14l-2.5 2.5"/></g></symbol>
+    <symbol id="host" viewBox="0 0 28 28"><g class="icon"><rect x="2" y="4" width="24" height="16" rx="2"/><path d="M14 20v4M9 24h10M7 9l3 3-3 3M12.5 15h5"/></g></symbol>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="475" rx="12" class="page"/>
+
+  <!-- cables: blue is the IP underlay, amber is the Ethernet overlay -->
+  <path d="M330 57H175V152" class="ip-link"/>
+  <path d="M550 57H705V152" class="ip-link"/>
+  <path d="M175 278V362" class="eth-link"/>
+  <path d="M705 278V362" class="eth-link"/>
+
+  <!-- switch-tbesbess-1 -->
+  <rect x="320" y="32" width="240" height="50" rx="8" class="card"/>
+  <rect x="320" y="32" width="240" height="50" rx="8" class="edge"/>
+  <use href="#switch" x="343" y="43" width="28" height="28"/>
+  <text x="383" y="62" class="mono name">switch-tbesbess-1</text>
+  <text x="440" y="128" class="bold mid ip-text">Underlay</text>
+  <text x="440" y="149" class="mid soft">IP network 10.1.1.0/24,</text>
+  <text x="440" y="169" class="mid soft">carries the tunnel packets</text>
+
+  <!-- router-tbesbess-1 -->
+  <rect x="40" y="152" width="270" height="126" rx="8" class="card"/>
+  <path d="M40 160a8 8 0 0 1 8 -8H302a8 8 0 0 1 8 8V184H40z" class="ip"/>
+  <text x="175" y="173" class="mono mid ip-text">eth0 10.1.1.1/24</text>
+  <path d="M40 246H310V270a8 8 0 0 1 -8 8H48a8 8 0 0 1 -8 -8z" class="eth"/>
+  <text x="175" y="267" class="mono mid eth-text">br0: eth1 + vxlan10</text>
+  <rect x="40" y="152" width="270" height="126" rx="8" class="edge"/>
+  <use href="#router" x="78" y="201" width="28" height="28"/>
+  <text x="118" y="212" class="mono name">router-tbesbess-1</text>
+  <text x="118" y="231" class="soft">Tunnel endpoint (VTEP)</text>
+
+  <!-- router-tbesbess-2 -->
+  <rect x="570" y="152" width="270" height="126" rx="8" class="card"/>
+  <path d="M570 160a8 8 0 0 1 8 -8H832a8 8 0 0 1 8 8V184H570z" class="ip"/>
+  <text x="705" y="173" class="mono mid ip-text">eth0 10.1.1.2/24</text>
+  <path d="M570 246H840V270a8 8 0 0 1 -8 8H578a8 8 0 0 1 -8 -8z" class="eth"/>
+  <text x="705" y="267" class="mono mid eth-text">br0: eth1 + vxlan10</text>
+  <rect x="570" y="152" width="270" height="126" rx="8" class="edge"/>
+  <use href="#router" x="608" y="201" width="28" height="28"/>
+  <text x="648" y="212" class="mono name">router-tbesbess-2</text>
+  <text x="648" y="231" class="soft">Tunnel endpoint (VTEP)</text>
+
+  <!-- VXLAN tunnel between the two bridges -->
+  <rect x="311" y="246" width="258" height="32" class="eth"/>
+  <path d="M311 246H569M311 278H569" class="tunnel"/>
+  <text x="440" y="267" class="mid eth-text">VXLAN, VNI 10, UDP 4789</text>
+  <text x="440" y="303" class="mid soft">Static mode: remote 10.1.1.x</text>
+  <text x="440" y="324" class="mid soft">Multicast mode: group 239.1.1.1</text>
+
+  <!-- host-tbesbess-1 -->
+  <rect x="60" y="362" width="230" height="82" rx="8" class="card"/>
+  <path d="M60 370a8 8 0 0 1 8 -8H282a8 8 0 0 1 8 8V394H60z" class="eth"/>
+  <text x="175" y="383" class="mono mid eth-text">eth0 192.168.10.1/24</text>
+  <rect x="60" y="362" width="230" height="82" rx="8" class="edge"/>
+  <use href="#host" x="87" y="405" width="28" height="28"/>
+  <text x="127" y="424" class="mono name">host-tbesbess-1</text>
+
+  <!-- host-tbesbess-2 -->
+  <rect x="590" y="362" width="230" height="82" rx="8" class="card"/>
+  <path d="M590 370a8 8 0 0 1 8 -8H812a8 8 0 0 1 8 8V394H590z" class="eth"/>
+  <text x="705" y="383" class="mono mid eth-text">eth0 192.168.10.2/24</text>
+  <rect x="590" y="362" width="230" height="82" rx="8" class="edge"/>
+  <use href="#host" x="617" y="405" width="28" height="28"/>
+  <text x="657" y="424" class="mono name">host-tbesbess-2</text>
+  <text x="440" y="386" class="bold mid eth-text">Overlay</text>
+  <text x="440" y="407" class="mid soft">One Ethernet network,</text>
+  <text x="440" y="427" class="mid soft">192.168.10.0/24</text>
+</svg>

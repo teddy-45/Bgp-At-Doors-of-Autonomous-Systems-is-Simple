@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">P1 topology</title>
+  <desc id="desc">Two separate Docker nodes. host-tbesbess-1 runs a shell. router-tbesbess-1 starts the FRRouting daemons zebra, bgpd, ospfd and isisd. Neither eth0 is connected or has an address.</desc>
+  <style>
+    text { font: 14px -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #1f2328 }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace }
+    .name { font-size: 15px; font-weight: 600 }
+    .bold { font-weight: 600 }
+    .mid { text-anchor: middle }
+    .soft { fill: #59636e }
+    .page { fill: #ffffff; stroke: #d1d9e0 }
+    .card { fill: #ffffff }
+    .edge { fill: none; stroke: #818b98; stroke-width: 1.5 }
+    .icon { fill: none; stroke: #1f2328; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+    .idle { fill: #eff2f5 }
+    .chip { fill: #eff2f5; stroke: #d1d9e0 }
+    .ip { fill: #ddf4ff }
+    .ip-text { fill: #0550ae }
+    .ip-link { fill: none; stroke: #0969da; stroke-width: 2.5; stroke-linejoin: round }
+    .eth { fill: #ffefcf }
+    .eth-text { fill: #7a4100 }
+    .eth-link { fill: none; stroke: #bf6a02; stroke-width: 2.5 }
+    .tunnel { fill: none; stroke: #bf6a02; stroke-width: 2; stroke-dasharray: 6 4 }
+    .gap { fill: none; stroke: #ffffff; stroke-width: 14 }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3 }
+      .soft { fill: #9198a1 }
+      .page { fill: #0d1117; stroke: #3d444d }
+      .card { fill: #151b23 }
+      .edge { stroke: #7d8590 }
+      .icon { stroke: #e6edf3 }
+      .idle { fill: #262c36 }
+      .chip { fill: #262c36; stroke: #3d444d }
+      .ip { fill: #10304f }
+      .ip-text { fill: #9ecbff }
+      .ip-link { stroke: #4493f8 }
+      .eth { fill: #412d0c }
+      .eth-text { fill: #f5c469 }
+      .eth-link, .tunnel { stroke: #d29922 }
+      .gap { stroke: #0d1117 }
+    }
+  </style>
+  <defs>
+    <symbol id="host" viewBox="0 0 28 28"><g class="icon"><rect x="2" y="4" width="24" height="16" rx="2"/><path d="M14 20v4M9 24h10M7 9l3 3-3 3M12.5 15h5"/></g></symbol>
+    <symbol id="router" viewBox="0 0 28 28"><g class="icon"><circle cx="14" cy="14" r="12"/><path d="M14 7v14M7 14h14M11.5 9.5 14 7l2.5 2.5M11.5 18.5 14 21l2.5-2.5M9.5 11.5 7 14l2.5 2.5M18.5 11.5 21 14l-2.5 2.5"/></g></symbol>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="249" rx="12" class="page"/>
+
+  <!-- host-tbesbess-1 -->
+  <rect x="40" y="32" width="385" height="186" rx="8" class="card"/>
+  <path d="M40 184H425V210a8 8 0 0 1 -8 8H48a8 8 0 0 1 -8 -8z" class="idle"/>
+  <rect x="40" y="32" width="385" height="186" rx="8" class="edge"/>
+  <use href="#host" x="62" y="52" width="28" height="28"/>
+  <text x="104" y="64" class="mono name">host-tbesbess-1</text>
+  <text x="104" y="84" class="mono soft">badass-host:p1</text>
+  <text x="62" y="124" class="soft">Starts with</text>
+  <rect x="62" y="136" width="79" height="28" rx="6" class="chip"/>
+  <text x="101.5" y="155" class="mono mid">/bin/sh</text>
+  <text x="232.5" y="206" class="mono mid soft">eth0: not connected, no address</text>
+
+  <!-- router-tbesbess-1 -->
+  <rect x="455" y="32" width="385" height="186" rx="8" class="card"/>
+  <path d="M455 184H840V210a8 8 0 0 1 -8 8H463a8 8 0 0 1 -8 -8z" class="idle"/>
+  <rect x="455" y="32" width="385" height="186" rx="8" class="edge"/>
+  <use href="#router" x="477" y="52" width="28" height="28"/>
+  <text x="519" y="64" class="mono name">router-tbesbess-1</text>
+  <text x="519" y="84" class="mono soft">badass-router:p1</text>
+  <text x="477" y="124" class="soft">Starts with</text>
+  <rect x="477" y="136" width="62" height="28" rx="6" class="chip"/>
+  <text x="508.0" y="155" class="mono mid">zebra</text>
+  <rect x="547" y="136" width="54" height="28" rx="6" class="chip"/>
+  <text x="574.0" y="155" class="mono mid">bgpd</text>
+  <rect x="609" y="136" width="62" height="28" rx="6" class="chip"/>
+  <text x="640.0" y="155" class="mono mid">ospfd</text>
+  <rect x="679" y="136" width="62" height="28" rx="6" class="chip"/>
+  <text x="710.0" y="155" class="mono mid">isisd</text>
+  <text x="647.5" y="206" class="mono mid soft">eth0: not connected, no address</text>
+</svg>
